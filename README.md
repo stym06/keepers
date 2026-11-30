@@ -24,7 +24,7 @@ Open [localhost:5173](http://localhost:5173/) in Chrome or Edge for folder expor
 - Press **L** to like an item or **Shift+L** to like it and move to the next one. Use **Friend lists…** to add an item to a named list.
 - Use **Export sorted** or **Export list…** to copy your selection. For paired ARW and JPG files, choose RAW, JPG, or both.
 
-Keepers processes photos and videos on your device and stores likes and friend lists in your browser. Exports copy files to a folder you choose. Keepers uploads no media.
+GitHub Pages serves the app. Keepers processes photos and videos on your device and saves likes and friend lists in your browser. Keepers sends none of that data to GitHub Pages. Exports copy files to a folder you choose.
 
 Run `npm test` for the parser tests. GitHub Actions tests pushes to `main` and publishes the static app to GitHub Pages.
 
