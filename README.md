@@ -8,6 +8,8 @@ A local-first photo and video sorter for JPG, Sony ARW, and MP4. Browse your fol
 
 Screenshots use synthetic demo images.
 
+[Open Keepers](https://stym06.github.io/keepers/)
+
 ## Run locally
 
 ```sh
@@ -22,8 +24,8 @@ Open [localhost:5173](http://localhost:5173/) in Chrome or Edge for folder expor
 - Press **L** to like an item or **Shift+L** to like it and move to the next one. Use **Friend lists…** to add an item to a named list.
 - Use **Export sorted** or **Export list…** to copy your selection. For paired ARW and JPG files, choose RAW, JPG, or both.
 
-Original files stay in place. Keepers uploads no media.
+Keepers processes photos and videos on your device and stores likes and friend lists in your browser. Exports copy files to a folder you choose. Keepers uploads no media.
 
-Run `npm test` for the parser tests. The static app can be hosted on GitHub Pages by choosing **GitHub Actions** as the Pages source and setting the repository variable `ENABLE_PAGES` to `true`.
+Run `npm test` for the parser tests. GitHub Actions tests pushes to `main` and publishes the static app to GitHub Pages.
 
 [MIT License](LICENSE)
