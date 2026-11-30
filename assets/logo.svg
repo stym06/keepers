@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fb1ff"/>
+      <stop offset="1" stop-color="#2866c9"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e9eef5"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff6b8a"/>
+      <stop offset="1" stop-color="#e0245e"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)"/>
+  <path d="M2 30C14 22 40 20 62 26V16C62 8.3 55.7 2 48 2H16C8.3 2 2 8.3 2 16z" fill="#fff" opacity=".18"/>
+  <g transform="rotate(-8 32 34)">
+    <rect x="13" y="14" width="32" height="36" rx="3" fill="#fff" opacity=".55"/>
+  </g>
+  <rect x="17" y="13" width="32" height="38" rx="3" fill="url(#card)"/>
+  <rect x="20.5" y="16.5" width="25" height="22" rx="1.5" fill="#bcd6f7"/>
+  <path d="M20.5 34l7-7 5 5 3.5-3.5 9.5 9.5v.5a1.5 1.5 0 0 1-1.5 1.5H22a1.5 1.5 0 0 1-1.5-1.5z" fill="#5f97dc"/>
+  <path d="M42 57s-10-6-12.2-12.2C28.3 40.4 31 36 35.4 36c2.6 0 4.8 1.4 6.6 3.6C43.8 37.4 46 36 48.6 36c4.4 0 7.1 4.4 5.6 8.8C52 51 42 57 42 57z" fill="url(#heart)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+</svg>

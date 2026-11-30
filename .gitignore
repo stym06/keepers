@@ -1,0 +1,16 @@
+# Local test media — never commit personal photos
+samples/
+*.ARW
+*.arw
+*.MP4
+*.mp4
+*.JPG
+*.jpg
+*.jpeg
+*.JPEG
+*.m4v
+*.M4V
+!assets/**
+
+.DS_Store
+node_modules/

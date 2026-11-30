@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Keepers — photo &amp; video sorter</title>
+    <meta name="description" content="Sort a folder of photos (JPG + Sony ARW) and videos (MP4) in your browser. Like the keepers, export them to a new folder. Nothing is uploaded." />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="src/styles.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <!-- Welcome ---------------------------------------------------------- -->
+    <section id="welcome" class="screen welcome">
+      <div class="welcome-card">
+        <img class="welcome-logo" src="assets/logo.svg" alt="" width="72" height="72" />
+        <h1>Keepers</h1>
+        <p class="lead">Sort your shoot. Like the keepers. Export them.</p>
+        <button id="choose" class="btn primary big" type="button">Choose photo folder…</button>
+        <div id="recent" class="recent" hidden></div>
+        <p class="hint">or drop a folder anywhere on this window</p>
+        <ul class="facts">
+          <li><strong>JPG, Sony ARW</strong> and <strong>MP4</strong> — subfolders included; RAW+JPG pairs stay together</li>
+          <li><strong>Private</strong> — runs entirely in your browser; nothing is uploaded</li>
+          <li><strong>Non-destructive</strong> — your originals are only ever read</li>
+        </ul>
+        <p id="browser-note" class="browser-note" hidden></p>
+      </div>
+      <input id="fallback-input" type="file" webkitdirectory multiple hidden />
+    </section>
+
+    <!-- Indexing --------------------------------------------------------- -->
+    <section id="indexing" class="screen indexing" hidden>
+      <div class="index-card">
+        <div class="index-title" id="index-title">Opening folder…</div>
+        <div class="progress"><div class="progress-bar" id="index-bar"></div></div>
+        <div class="index-sub" id="index-sub">&nbsp;</div>
+      </div>
+    </section>
+
+    <!-- Library ---------------------------------------------------------- -->
+    <section id="app" class="app" hidden>
+      <header class="toolbar">
+        <div class="brand"><img src="assets/logo.svg" alt="" width="26" height="26" /><span>Keepers</span></div>
+        <div class="tb-group">
+          <div class="seg" id="type-filter" role="tablist" aria-label="Show">
+            <button data-type="all" class="on" type="button">All</button>
+            <button data-type="photo" type="button">Photos</button>
+            <button data-type="video" type="button">Videos</button>
+          </div>
+          <div class="seg" id="group-filter" role="tablist" aria-label="Group by">
+            <button data-group="date" class="on" type="button" title="Group by day, like a timeline">By date</button>
+            <button data-group="folder" type="button" title="Group by folder">By folder</button>
+          </div>
+          <button class="btn icon-btn" id="order" type="button" title="Newest first"></button>
+        </div>
+        <label class="search">
+          <span class="search-ic"></span>
+          <input id="search" type="search" placeholder="Filter by file name" autocomplete="off" spellcheck="false" />
+        </label>
+        <div class="tb-right">
+          <button class="btn icon-btn" id="help" type="button" title="Keyboard shortcuts  (?)"></button>
+          <button class="btn icon-btn" id="rescan" type="button" title="Rescan folder for new files"></button>
+          <button class="btn" id="open-other" type="button">Open folder…</button>
+        </div>
+      </header>
+
+      <div class="body">
+        <nav class="sidebar" id="sidebar" aria-label="Library"></nav>
+        <main class="main">
+          <div class="view-head" id="view-head"></div>
+          <div class="scroller" id="scroller" tabindex="0"></div>
+          <div class="empty" id="empty" hidden></div>
+        </main>
+      </div>
+
+      <footer class="tray" id="tray">
+        <div class="tray-left" id="tray-left"></div>
+        <div class="tray-right">
+          <label class="size-slider" title="Thumbnail size  (+ / −)">
+            <span class="sz small"></span>
+            <input id="size" type="range" min="110" max="340" step="10" value="200" aria-label="Thumbnail size" />
+            <span class="sz big"></span>
+          </label>
+          <button class="btn primary" id="export" type="button"></button>
+        </div>
+      </footer>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="drop" class="drop-overlay" hidden><div>Drop a folder to open it</div></div>
+
+    <dialog id="export-dialog" class="dialog"></dialog>
+    <dialog id="friend-dialog" class="dialog"></dialog>
+    <dialog id="help-dialog" class="dialog help"></dialog>
+  </body>
+</html>
